@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "inSPECt - YT Video Chat Assistant",
+  "version": "1.0",
+  "description": "AI chatbot for video content using Gemini API",
+  
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://vimeo.com/*", "*://*/*"],
+      "js": ["content.js"]
+    }
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/spec_logo.png",
+      "48": "icons/spec_logo.png",
+      "128": "icons/spec_logo.png"
+    }
+  },
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "icons": {
+    "16": "icons/spec_logo.png",
+    "48": "icons/spec_logo.png",
+    "128": "icons/spec_logo.png"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/spec_logo.png", "settings.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
